@@ -1,0 +1,65 @@
+<%- include('layout', { body: '' }) %>
+
+<div class="mb-4">
+  <h2 class="fw-semibold">Welcome, <%= user.name %></h2>
+  <p class="text-muted mb-0">Select one or more courses and enroll at once.</p>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Available Courses</h5>
+    <small class="text-muted">Email: <%= user.email %></small>
+  </div>
+  <form action="/enroll-multiple" method="POST">
+    <input type="hidden" name="email" value="<%= user.email %>">
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">
+              <input type="checkbox" id="selectAll">
+            </th>
+            <th scope="col">Code</th>
+            <th scope="col">Title</th>
+            <th scope="col">Instructor</th>
+            <th scope="col">Schedule</th>
+            <th scope="col">Credits</th>
+            <th scope="col">Seats Left</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% courses.forEach(course => { %>
+            <tr>
+              <td>
+                <input type="checkbox" name="courseIds" value="<%= course._id %>" class="course-checkbox">
+              </td>
+              <td><strong><%= course.code %></strong></td>
+              <td><%= course.title %></td>
+              <td><%= course.instructor %></td>
+              <td><%= course.schedule %></td>
+              <td><%= course.credits %></td>
+              <td><span class="badge bg-info text-dark"><%= course.seatsLeft %></span></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+      <span class="text-muted small">Tip: Use the checkbox in header to select all courses.</span>
+      <button type="submit" class="btn btn-success">
+        Enroll Selected Courses
+      </button>
+    </div>
+  </form>
+</div>
+
+<script>
+  const selectAll = document.getElementById('selectAll');
+  const checkboxes = document.querySelectorAll('.course-checkbox');
+
+  if (selectAll) {
+    selectAll.addEventListener('change', function () {
+      checkboxes.forEach(cb => cb.checked = selectAll.checked);
+    });
+  }
+</script>

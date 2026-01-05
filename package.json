@@ -1,0 +1,29 @@
+{
+  "name": "student-registration-system3",
+  "version": "1.0.0",
+  "description": "Student Course Registration System using Node.js, Express, MongoDB and EJS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seedCourses.js"
+  },
+  "keywords": [
+    "student",
+    "course",
+    "registration",
+    "nodejs",
+    "express",
+    "mongodb",
+    "ejs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "body-parser": "^2.2.1",
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "mongoose": "^9.1.1"
+  }
+}
